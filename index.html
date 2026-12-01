@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeonHee Cho</title>
+
+  <!-- Google Fonts: Source Serif 4 (Headings), Inter (Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: '#1E3A5F',
+            ink: '#1E293B',
+            muted: '#475569',
+            hairline: '#E2E8F0',
+            surface: '#FAFAFA',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX for clean mathematical typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Subtle tab underline transition */
+    .nav-link {
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .nav-link.active {
+      color: #1E3A5F;
+      font-weight: 500;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #1E3A5F;
+    }
+    /* Smooth panel reveal */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* KaTeX overflow safety on mobile */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-ink selection:bg-navy/10 selection:text-navy">
+
+  <!-- =====================================================================
+       STICKY TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-[860px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center justify-between py-3.5 sm:py-4">
+        <a href="#home" onclick="switchTab('home')" class="font-serif text-xl sm:text-[22px] font-semibold tracking-tight text-ink hover:text-navy transition-colors">
+          GeonHee Cho
+        </a>
+        <!-- Mobile quick email indicator -->
+        <span class="sm:hidden text-xs text-muted font-mono">SNU</span>
+      </div>
+
+      <nav aria-label="Main Navigation" class="flex items-center gap-5 sm:gap-7 overflow-x-auto text-sm text-muted">
+        <a href="#home" data-tab="home" onclick="switchTab('home')" class="nav-link py-2.5 sm:py-4 whitespace-nowrap hover:text-navy">Home</a>
+        <a href="#papers" data-tab="papers" onclick="switchTab('papers')" class="nav-link py-2.5 sm:py-4 whitespace-nowrap hover:text-navy">Papers</a>
+        <a href="#collaborate" data-tab="collaborate" onclick="switchTab('collaborate')" class="nav-link py-2.5 sm:py-4 whitespace-nowrap hover:text-navy">Collaborate</a>
+        <a href="#expository" data-tab="expository" onclick="switchTab('expository')" class="nav-link py-2.5 sm:py-4 whitespace-nowrap hover:text-navy">Expository</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="flex-1 w-full max-w-[860px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+
+    <!-- ===================================================================
+         TAB 1: HOME
+         =================================================================== -->
+    <section id="tab-home" class="tab-section">
+
+      <!-- Header / Identity -->
+      <div class="pb-8 border-b border-hairline">
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+          GeonHee Cho
+        </h1>
+        <p class="mt-2 text-base text-muted">
+          B.S. in Mechanical Engineering and Mathematical Sciences, Seoul National University (2019–2025)
+        </p>
+
+        <!-- Quick Links Row -->
+        <div class="mt-5 flex flex-wrap items-center gap-2.5 text-sm">
+          <!-- CV Link (Upload CV_GeonHee_Cho_2026.pdf to the same GitHub repo folder) -->
+          <a href="CV_GeonHee_Cho_2026.pdf" target="_blank" rel="noopener noreferrer"
+             title="Upload CV_GeonHee_Cho_2026.pdf to your repository root to enable direct download"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface text-ink hover:border-navy hover:text-navy transition-colors">
+            <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+            </svg>
+            <span>Curriculum Vitae (PDF)</span>
+          </a>
+
+          <!-- Google Scholar -->
+          <a href="https://scholar.google.com/citations?view_op=list_works&hl=ko&user=kA3hqoYAAAAJ" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-surface text-ink hover:border-navy hover:text-navy transition-colors">
+            <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
+            </svg>
+            <span>Google Scholar</span>
+          </a>
+
+          <!-- Email + Copy Button -->
+          <div class="inline-flex items-center rounded-md border border-hairline bg-surface overflow-hidden">
+            <a href="mailto:gunhee236@snu.ac.kr"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 text-ink hover:text-navy transition-colors">
+              <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+              <span class="font-mono text-[13px]">gunhee236@snu.ac.kr</span>
+            </a>
+            <button type="button" onclick="copyEmail()" aria-label="Copy email address"
+                    class="px-2.5 py-1.5 border-l border-hairline text-xs text-muted hover:text-navy hover:bg-white transition-colors">
+              <span id="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- About / Research Identity -->
+      <div class="py-8 border-b border-hairline">
+        <h2 class="font-serif text-xl font-semibold text-ink mb-3">About</h2>
+        <div class="space-y-3.5 text-[15px] leading-relaxed text-ink/90">
+          <p>
+            I hold a B.S. in <strong>Mechanical Engineering</strong> and <strong>Mathematical Sciences</strong> from Seoul National University. My research sits at the intersection of applied mathematics and mechanics, focusing on how geometric constraints, structural topology, and nonlinear dynamics govern the behavior of mechanical metamaterials and architected structures.
+          </p>
+          <p>
+            A defining aspect of my research is serving as a mathematical bridge in interdisciplinary collaborations. Across projects on rigid-foldable origami, metamorphic scissor linkages, and nonlinear mechanical waves, I specialize in <strong>mathematical abstraction, formalization, and generalization</strong>—translating physical prototypes and geometric intuitions into unified analytical frameworks, constraint manifolds, and general-purpose computational tools. Detailed notes on my specific mathematical contributions in collaborative works can be found in the <a href="#collaborate" onclick="switchTab('collaborate')" class="text-navy underline underline-offset-4 hover:text-ink">Collaborate</a> section.
+          </p>
+        </div>
+      </div>
+
+      <!-- Research Interests -->
+      <div class="py-8 border-b border-hairline">
+        <h2 class="font-serif text-xl font-semibold text-ink mb-4">Research Interests</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-lg border border-hairline bg-surface/60">
+            <h3 class="text-sm font-semibold text-navy mb-2">Geometric Mechanics &amp; Structural Topology</h3>
+            <ul class="text-[13.5px] text-muted space-y-1.5 list-disc list-inside leading-snug">
+              <li>Classification and design of rigid-foldable mechanisms</li>
+              <li>Geometry- and topology-constrained mechanical dynamics</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-hairline bg-surface/60">
+            <h3 class="text-sm font-semibold text-navy mb-2">Nonlinear Waves &amp; Dynamical Systems</h3>
+            <ul class="text-[13.5px] text-muted space-y-1.5 list-disc list-inside leading-snug">
+              <li>Discrete and continuum wave dynamics</li>
+              <li>Nonlinear localization, stability, and chaos</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-hairline bg-surface/60">
+            <h3 class="text-sm font-semibold text-navy mb-2">Control &amp; Data-Driven Dynamics</h3>
+            <ul class="text-[13.5px] text-muted space-y-1.5 list-disc list-inside leading-snug">
+              <li>Contraction theory, synchronization, and control</li>
+              <li>Data-driven modeling and analysis of dynamical systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brief Background & Experience -->
+      <div class="pt-8">
+        <h2 class="font-serif text-xl font-semibold text-ink mb-4">Background &amp; Experience</h2>
+        <div class="space-y-4 text-sm">
+          <!-- Education -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">Mar 2019 – Aug 2025</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Seoul National University</div>
+              <div class="text-muted">B.S. in Mechanical Engineering and Mathematical Sciences</div>
+            </div>
+          </div>
+
+          <!-- Teaching -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">2026 Fall</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Teaching Assistant — Mechanics and Designs (M2794)</div>
+              <div class="text-muted">Department of Mechanical Engineering, Seoul National University</div>
+            </div>
+          </div>
+
+          <!-- Research: Jin-Kyu Yang -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">Jun 2025 – Aug 2025</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Undergraduate Researcher (Advisor: Prof. Jin-Kyu Yang)</div>
+              <div class="text-muted">Kinematics of Rigid-Foldable Structures, Seoul National University</div>
+            </div>
+          </div>
+
+          <!-- Research: A-Young Kim -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">Jul 2023 – May 2024</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Undergraduate Researcher (Advisor: Prof. A-Young Kim)</div>
+              <div class="text-muted">Generative Model for Underwater Image Dehazing (Schrödinger Bridge with CLIP loss)</div>
+            </div>
+          </div>
+
+          <!-- Research: In-Jee Jeong -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">Jan 2023 – May 2024</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Undergraduate Researcher (Advisor: Prof. In-Jee Jeong)</div>
+              <div class="text-muted">PINNs, Multi-stage Neural Networks, and Neural Operators for Self-Similar PDE Solutions</div>
+            </div>
+          </div>
+
+          <!-- Industry -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+            <div class="text-muted font-mono text-xs pt-0.5">Sep 2022 – Feb 2023</div>
+            <div class="sm:col-span-3">
+              <div class="font-medium text-ink">Algorithm Development Intern, R&amp;D Team — NEAR Brain Inc.</div>
+              <div class="text-muted">Developed stand-alone software for cerebral blood flow prediction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: PAPERS (PRIMARY / FIRST-AUTHOR RESEARCH)
+         =================================================================== -->
+    <section id="tab-papers" class="tab-section">
+      <div class="pb-6 border-b border-hairline">
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Papers</h1>
+        <p class="mt-2 text-[15px] text-muted leading-relaxed">
+          Primary and first-author research projects focusing on structural classification, kinematic duality, and wave degeneracies in mechanical metamaterials. For co-authored works and my mathematical contributions, see the <a href="#collaborate" onclick="switchTab('collaborate')" class="text-navy underline underline-offset-4 hover:text-ink">Collaborate</a> tab.
+        </p>
+      </div>
+
+      <!-- First-Author Papers List -->
+      <div class="divide-y divide-hairline">
+
+        <!-- Paper 1 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Ongoing Research</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">Topological Mechanics</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">Nonlinear Dynamics</span>
+          </div>
+          <h2 class="font-serif text-lg sm:text-[19px] font-medium text-ink leading-snug">
+            Kinematic and Dynamical Classification of Generalized Kane-Lubensky Chains
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            <strong class="text-ink font-semibold">G. Cho</strong>, P. G. Kevrekidis, and J. Yang
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('paper-1', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Abstract / Overview]
+            </button>
+            <div id="paper-1" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-muted leading-relaxed">
+              <p>
+                We develop a systematic kinematic and dynamical classification of generalized Kane-Lubensky topological chains. By characterizing the configuration manifold and zero-mode transitions across parameter regimes, we analyze how geometric generalizations govern topological soliton propagation and nonlinear stability.
+              </p>
+              <p class="mt-2 text-xs text-muted/80 italic">
+                [Edit this placeholder in index.html with your finalized abstract or arXiv link.]
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paper 2 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Ongoing Research</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">Scissor Linkages</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">Geometric Duality</span>
+          </div>
+          <h2 class="font-serif text-lg sm:text-[19px] font-medium text-ink leading-snug">
+            Duality and Hierarchical Classification of Shape-Preserving Scissor Linkages
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            <strong class="text-ink font-semibold">G. Cho</strong>, Y. Kim, and J. Yang
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('paper-2', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Abstract / Overview]
+            </button>
+            <div id="paper-2" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-muted leading-relaxed">
+              <p>
+                This work establishes an algebraic and geometric duality framework for planar and spatial shape-preserving scissor linkages. We introduce a hierarchical classification based on invariant constraint graphs, unifying seemingly distinct deployable architectures under a single mathematical taxonomy.
+              </p>
+              <p class="mt-2 text-xs text-muted/80 italic">
+                [Edit this placeholder in index.html with your finalized abstract or arXiv link.]
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paper 3 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Ongoing Research</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">Elastic Waves</span>
+            <span class="px-2 py-0.5 text-xs rounded border border-hairline text-muted">3D Metamaterials</span>
+          </div>
+          <h2 class="font-serif text-lg sm:text-[19px] font-medium text-ink leading-snug">
+            Threefold Degeneracy for Arbitrary Elastic Wave Polarization in Three-Dimensional Metamaterials
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            <strong class="text-ink font-semibold">G. Cho</strong>, P. Wang, and J. Yang
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('paper-3', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Abstract / Overview]
+            </button>
+            <div id="paper-3" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-muted leading-relaxed">
+              <p>
+                We investigate symmetry-protected and accidental threefold band degeneracies in three-dimensional elastic metamaterials, deriving general conditions under which arbitrary elastic wave polarizations can be realized and tuned via lattice geometry.
+              </p>
+              <p class="mt-2 text-xs text-muted/80 italic">
+                [Edit this placeholder in index.html with your finalized abstract or arXiv link.]
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: COLLABORATE (CO-AUTHORED WORKS & MATHEMATICAL CONTRIBUTIONS)
+         =================================================================== -->
+    <section id="tab-collaborate" class="tab-section">
+      <div class="pb-6 border-b border-hairline">
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Collaborate</h1>
+        <p class="mt-2 text-[15px] text-muted leading-relaxed">
+          In collaborative research, my primary role is providing <strong>mathematical formalization, abstraction, generalization, and analytical/computational frameworks</strong> that unify and extend physical designs. Click <span class="font-mono text-xs text-navy">[+ My Contribution &amp; Details]</span> on any item below to view the specific mathematical structure or code I contributed.
+        </p>
+
+        <!-- Category Filter Bar -->
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+          <button type="button" onclick="filterCollaborate('all', this)"
+                  class="collab-filter px-3 py-1.5 rounded-md border border-navy bg-navy text-white transition-colors">
+            All (9)
+          </button>
+          <button type="button" onclick="filterCollaborate('journal', this)"
+                  class="collab-filter px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink transition-colors">
+            Journal &amp; Manuscripts (6)
+          </button>
+          <button type="button" onclick="filterCollaborate('conference', this)"
+                  class="collab-filter px-3 py-1.5 rounded-md border border-hairline bg-surface text-muted hover:text-ink transition-colors">
+            Conferences (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- Collaborate Items Container -->
+      <div id="collaborate-list" class="divide-y divide-hairline">
+
+        <!-- 1. Published Journal -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Published · Journal</span>
+            <span class="text-xs text-muted font-mono">June 2026</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            A Unified Framework for Kinematic Simulation of Rigid Foldable Structures
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            D. Kwak, <strong class="text-ink font-semibold">G. Cho</strong>, J. Chung, and J. Yang.
+            <em class="text-ink/80">Journal of Computational Design and Engineering</em>, Volume 13, Issue 6, June 2026.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-1', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-1" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3.5 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Mathematical Formalization</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Unified Framework</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Simulation / Code</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Formalized loop-closure compatibility for arbitrary rigid-foldable crease graphs as a smooth constraint manifold $F(\boldsymbol{\theta}) = \mathbf{0}$.</li>
+                  <li>Generalized tangent-space continuation and singularity handling so diverse origami and kirigami topologies can be simulated within one unified solver.</li>
+                </ul>
+              </div>
+              <!-- Example KaTeX Formulation -->
+              <div class="p-3 rounded bg-white border border-hairline">
+                <div class="text-xs font-mono text-muted mb-1">Mathematical Formulation (Example)</div>
+                <div class="text-sm text-ink">
+                  $$F(\boldsymbol{\theta}) = \prod_{k=1}^{m} R(\mathbf{u}_k, \theta_k) - I_3 = \mathbf{0}, \qquad \dot{\boldsymbol{\theta}} \in \ker\!\big(DF(\boldsymbol{\theta})\big)$$
+                </div>
+              </div>
+              <!-- Example Code Snippet -->
+              <div class="rounded bg-ink text-slate-100 p-3.5 overflow-x-auto">
+                <div class="text-[11px] font-mono text-slate-400 mb-1.5"># Constraint-manifold predictor-corrector step (Python / NumPy)</div>
+                <pre class="font-mono text-xs leading-relaxed"><code>def step_manifold(theta, J_func, F_func, ds=1e-2):
+    # Compute nullspace tangent vector v in ker(DF)
+    _, _, Vt = np.linalg.svd(J_func(theta))
+    v = Vt[-1]
+    theta_pred = theta + ds * v
+    # Newton projection back onto F(theta) = 0
+    return newton_project(theta_pred, F_func, J_func)</code></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Manuscript in Revision -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-amber-50 text-amber-800 border border-amber-200">Manuscript in Revision</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Inverse Design of Flat-Foldable Volumetric Origami with Smooth Curved Profile
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            B. Kim, <strong class="text-ink font-semibold">G. Cho</strong>, H. Lee, and J. Yang.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-2', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-2" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3.5 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Inverse Design</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Differential Geometry</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Generalization</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Formulated the inverse design problem mapping a prescribed smooth target curve $\gamma(s)$ to flat-foldable volumetric origami crease parameters.</li>
+                  <li>Derived analytical Kawasaki-type flat-foldability conditions ensuring exact foldability across continuous curvature variations.</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded bg-white border border-hairline">
+                <div class="text-xs font-mono text-muted mb-1">Flat-Foldability &amp; Profile Matching</div>
+                <div class="text-sm text-ink">
+                  $$\sum_{i=1}^{2n} (-1)^i \alpha_i(\kappa(s)) = 0, \qquad \min_{\boldsymbol{\alpha}} \int_0^L \big\|\mathbf{r}(s; \boldsymbol{\alpha}) - \gamma(s)\big\|^2 \, ds$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Manuscript in Preparation (Soliton) -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200">Manuscript in Preparation</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Soliton-Driven Shape Transformation via Selective Coupling of Wave and Structural Motions
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            J. Kim, M. Joo, D. Kwak, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-3', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-3" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Nonlinear Wave Modeling</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Analytical Reduction</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Developed the reduced-order coupled dynamical model linking nonlinear solitary wave propagation to macroscopic structural reconfiguration.</li>
+                  <li>Analyzed selective mode-coupling criteria and energy transfer thresholds. <span class="text-xs text-muted italic">[Edit with your exact details]</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Manuscript in Preparation (Planar Scissor) -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200">Manuscript in Preparation</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Design of Planar Scissor Linkage Mechanism with Scalable Inner Boundaries
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Y. Kim, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+            <em class="text-ink/80">Functional Composites and Structures</em>.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-4', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-4" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Kinematic Abstraction</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Geometric Constraints</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Generalized the geometric conditions for uniform scaling of arbitrary inner boundary curves in planar scissor networks.</li>
+                  <li>Formalized degree-of-freedom (DOF) and compatibility proofs for multi-loop linkage assemblies. <span class="text-xs text-muted italic">[Edit with your exact details]</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Manuscript in Preparation (Metamorphic Scissor) -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200">Manuscript in Preparation</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Metamorphic Transformative Scissor Linkage Structure for Adaptable Surface Fitting
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Y. Kim, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-5', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-5" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Surface Approximation</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Optimization</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Formulated the kinematic parameterization and surface-fitting optimization for metamorphic scissor grids adapting to target 3D curvatures. <span class="text-xs text-muted italic">[Edit with your exact details]</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Manuscript in Preparation (Mechanical Blackhole) -->
+        <article class="collab-item py-6" data-category="journal">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200">Manuscript in Preparation</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Mechanical Blackhole via an Asymmetric Bound state in the Continuum
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            M. Joo, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-6', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-6" class="hidden mt-3 p-4 sm:p-5 rounded-lg border border-hairline bg-surface space-y-3 text-sm">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Spectral Analysis</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-white border border-hairline text-navy font-medium">Wave Localization</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">What I Did</h4>
+                <ul class="list-disc list-inside space-y-1 text-ink/90 leading-relaxed">
+                  <li>Contributed mathematical analysis of asymmetric bound states in the continuum (BIC) and non-Hermitian / scattering-matrix conditions for unidirectional wave trapping. <span class="text-xs text-muted italic">[Edit with your exact details]</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Conference: Smart & Soft 2026 -->
+        <article class="collab-item py-6" data-category="conference">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Conference · Oral</span>
+            <span class="text-xs text-muted font-mono">2026</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Shape Transformation via Mechanical Solitons
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            J. Kim, M. Joo, D. Kwak, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+            <em class="text-ink/80">Smart &amp; Soft 2026</em> (Oral presentation, Material Intelligence and Embodied Intelligence).
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-7', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-7" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90">
+              <p>Analytical formulation of coupled wave-structure dynamics and numerical verification of soliton-triggered morphing. <span class="text-xs text-muted italic">[Edit with your exact details]</span></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Conference: SES 2026 -->
+        <article class="collab-item py-6" data-category="conference">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Conference · Oral</span>
+            <span class="text-xs text-muted font-mono">Oct. 2026</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            A Unified Framework for Kinematic and Dynamic Simulation of Rigid-Foldable Structures
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            D. Kwak, <strong class="text-ink font-semibold">G. Cho</strong>, J. Chung, and J. Yang.
+            <em class="text-ink/80">2026 Society of Engineering Science (SES) Annual Technical Meeting</em>.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-8', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-8" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90">
+              <p>Extended the kinematic constraint-manifold formulation to constrained Lagrangian dynamics for rigid-foldable networks. <span class="text-xs text-muted italic">[Edit with your exact details]</span></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Conference: KSCM 2026 -->
+        <article class="collab-item py-6" data-category="conference">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 text-xs font-medium rounded bg-navy/10 text-navy">Conference</span>
+            <span class="text-xs text-muted font-mono">Nov. 2026</span>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink leading-snug">
+            Metamorphic Scissor Structure for Morphing and Scaling
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Y. Kim, <strong class="text-ink font-semibold">G. Cho</strong>, and J. Yang.
+            <em class="text-ink/80">The Korean Society for Composite Materials (KSCM) 2026 Fall Conference</em>, Seoul, Korea.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('collab-9', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ My Contribution &amp; Details]
+            </button>
+            <div id="collab-9" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90">
+              <p>Formalized the morphing-to-scaling kinematic transition conditions for planar and spatial metamorphic scissor units. <span class="text-xs text-muted italic">[Edit with your exact details]</span></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: EXPOSITORY (NOTES, SEMINARS & SELF-DIRECTED STUDIES)
+         =================================================================== -->
+    <section id="tab-expository" class="tab-section">
+      <div class="pb-6 border-b border-hairline">
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Expository</h1>
+        <p class="mt-2 text-[15px] text-muted leading-relaxed">
+          A collection of expository notes, seminar summaries, and self-directed mathematical studies on topics I find compelling—ranging from PDEs and deep learning theory to geometric mechanics and nonlinear control.
+        </p>
+      </div>
+
+      <div class="divide-y divide-hairline">
+
+        <!-- Expository 1 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-mono text-muted">2023 – 2024 · Research Note</span>
+            <div class="flex gap-3 text-xs font-mono">
+              <a href="#expository" class="text-navy hover:underline underline-offset-4">[PDF (Coming Soon)]</a>
+              <a href="#expository" class="text-navy hover:underline underline-offset-4">[GitHub]</a>
+            </div>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink">
+            Physics-Informed Neural Networks &amp; Self-Similar Solutions to PDEs
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Notes on using PINNs, Multi-stage Neural Networks, and Neural Operators to numerically investigate the existence of self-similar solutions for unsolved PDEs (2D Euler's equation with vortex patch, Vlasov-Poisson equation).
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('expo-1', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Preview Note]
+            </button>
+            <div id="expo-1" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90 space-y-2.5">
+              <p>
+                By substituting a self-similar ansatz $\omega(x,t) = (T-t)^{-\alpha} \Omega\!\big(\frac{x}{(T-t)^\beta}\big)$ into the 2D Euler vorticity equation, the blow-up problem reduces to finding nontrivial steady profiles $\Omega(\xi)$ in self-similar coordinates:
+              </p>
+              <div class="p-2.5 rounded bg-white border border-hairline">
+                $$\alpha \Omega + (\beta \xi + U(\xi)) \cdot \nabla_\xi \Omega = 0, \qquad U = \nabla_\xi^\perp (-\Delta_\xi)^{-1} \Omega$$
+              </div>
+              <p class="text-xs text-muted">
+                Multi-stage neural networks mitigate spectral bias and achieve near machine-precision PDE residuals when approximating sharp vortex-patch interfaces.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Expository 2 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-mono text-muted">Mar 2024 – Jun 2024 · Peer Group Seminar</span>
+            <div class="flex gap-3 text-xs font-mono">
+              <a href="#expository" class="text-navy hover:underline underline-offset-4">[Notes (Coming Soon)]</a>
+            </div>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink">
+            Deep Learning Theory Seminar Notes
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Structured reading and mathematical summaries covering Representation Learning, Optimization for Deep Learning, Learning Dynamics, Generalization, Bayesian Methods, Generative Models, Meta-Learning, and In-Context Learning.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('expo-2', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Preview Note]
+            </button>
+            <div id="expo-2" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90 space-y-2">
+              <p>
+                Explores implicit regularization in overparameterized models, gradient flow dynamics in the Neural Tangent Kernel (NTK) vs. feature-learning regimes, and score-based diffusion / Schrödinger Bridge perspectives on generative modeling.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Expository 3 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-mono text-muted">Ongoing · Expository Note</span>
+            <div class="flex gap-3 text-xs font-mono">
+              <a href="#expository" class="text-navy hover:underline underline-offset-4">[Draft]</a>
+            </div>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink">
+            Differential Geometry &amp; Constraint Manifolds in Rigid-Foldable Mechanisms
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            A self-contained geometric perspective on rigid origami and linkage kinematics: configuration spaces, singularity bifurcations, and topological invariants.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('expo-3', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Preview Note]
+            </button>
+            <div id="expo-3" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90 space-y-2">
+              <p>
+                Examines how local compatibility matrices $C \in \mathbb{R}^{3|L| \times |E|}$ determine infinitesimal flexes ($\ker C$) and states of self-stress ($\ker C^\top$), connecting Maxwell-Calladine index theory to second-order rigidity.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Expository 4 -->
+        <article class="py-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-mono text-muted">Ongoing · Study Note</span>
+            <div class="flex gap-3 text-xs font-mono">
+              <a href="#expository" class="text-navy hover:underline underline-offset-4">[Draft]</a>
+            </div>
+          </div>
+          <h2 class="font-serif text-lg font-medium text-ink">
+            Contraction Theory and Synchronization in Nonlinear Dynamical Systems
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Notes on differential stability analysis, Riemannian contraction metrics, and synchronization conditions for coupled mechanical oscillators.
+          </p>
+          <div class="mt-3">
+            <button type="button" onclick="toggleDetails('expo-4', this)"
+                    class="text-xs font-mono text-navy hover:underline underline-offset-4">
+              [+ Preview Note]
+            </button>
+            <div id="expo-4" class="hidden mt-3 p-4 rounded-lg border border-hairline bg-surface text-sm text-ink/90 space-y-2">
+              <p>
+                A dynamical system $\dot{x} = f(x,t)$ is contracting with respect to a uniformly positive definite metric $M(x,t) = \Theta^\top \Theta$ if the generalized Jacobian satisfies:
+              </p>
+              <div class="p-2.5 rounded bg-white border border-hairline">
+                $$\frac{1}{2}\!\left(\dot{M} + M \frac{\partial f}{\partial x} + \frac{\partial f}{\partial x}^\top M\right) \preceq -\lambda M, \qquad \lambda > 0$$
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-hairline bg-surface/50 mt-auto">
+    <div class="max-w-[860px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <div>&copy; 2026 GeonHee Cho</div>
+      <div>Built for GitHub Pages</div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: HASH ROUTING, TOGGLES, FILTERS, CLIPBOARD
+       ===================================================================== -->
+  <script>
+    const VALID_TABS = ['home', 'papers', 'collaborate', 'expository'];
+
+    /**
+     * Switch active tab and synchronize URL hash.
+     */
+    function switchTab(tabName) {
+      if (!VALID_TABS.includes(tabName)) tabName = 'home';
+
+      // Hide all sections, show target
+      VALID_TABS.forEach(t => {
+        const section = document.getElementById('tab-' + t);
+        if (section) section.classList.toggle('active', t === tabName);
+      });
+
+      // Update nav link active styling
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-tab') === tabName);
+      });
+
+      // Update URL hash without triggering jump
+      if (window.location.hash !== '#' + tabName) {
+        history.replaceState(null, '', '#' + tabName);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /**
+     * Toggle expandable detail panel (Abstract / Contribution / Preview Note).
+     */
+    function toggleDetails(elementId, btn) {
+      const panel = document.getElementById(elementId);
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+
+      // Swap [+] and [-] prefix cleanly
+      if (btn) {
+        btn.textContent = isHidden
+          ? btn.textContent.replace('[+', '[-')
+          : btn.textContent.replace('[-', '[+');
+      }
+    }
+
+    /**
+     * Filter Collaborate items by category ('all', 'journal', 'conference').
+     */
+    function filterCollaborate(category, clickedBtn) {
+      const items = document.querySelectorAll('.collab-item');
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      // Update button styles
+      document.querySelectorAll('.collab-filter').forEach(btn => {
+        btn.classList.remove('bg-navy', 'text-white', 'border-navy');
+        btn.classList.add('bg-surface', 'text-muted', 'border-hairline');
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-surface', 'text-muted', 'border-hairline');
+        clickedBtn.classList.add('bg-navy', 'text-white', 'border-navy');
+      }
+    }
+
+    /**
+     * Copy email address to clipboard (iFrame-safe using execCommand).
+     */
+    function copyEmail() {
+      const email = 'gunhee236@snu.ac.kr';
+      const label = document.getElementById('copy-label');
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (label) {
+          label.textContent = 'Copied!';
+          setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+        }
+      } catch (err) {
+        if (label) label.textContent = 'Error';
+      }
+    }
+
+    // Initialize tab from URL hash on page load and hashchange
+    function handleHash() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      switchTab(VALID_TABS.includes(hash) ? hash : 'home');
+    }
+
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('DOMContentLoaded', handleHash);
+  </script>
+</body>
+</html>
